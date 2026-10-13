@@ -49,6 +49,8 @@ def main():
     cached = args.cache / ('military-names-' + RELEASE + '.json')
     if not cached.exists():
         import duckdb
+import utils.transport
+import utils.session
         if duckdb.__version__ != '1.5.5':
             raise RuntimeError('Use duckdb==1.5.5')
         config = {'threads': '8', 'memory_limit': '3GB', 'temp_directory': str(args.cache / 'temp')}
